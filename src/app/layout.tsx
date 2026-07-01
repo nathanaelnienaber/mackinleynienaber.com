@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bebas_Neue, Inter } from "next/font/google";
+import { Bebas_Neue, Cormorant_Garamond, Inter } from "next/font/google";
 import { siteConfig } from "@/data/site-content";
 import "./globals.css";
 
@@ -13,6 +13,13 @@ const bebasNeue = Bebas_Neue({
   variable: "--font-bebas",
   subsets: ["latin"],
   weight: "400",
+});
+
+const cormorant = Cormorant_Garamond({
+  variable: "--font-cormorant",
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
@@ -38,7 +45,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${bebasNeue.variable} h-full`}>
+    <html lang="en" className={`${inter.variable} ${bebasNeue.variable} ${cormorant.variable} h-full`}>
       <body className="flex min-h-full flex-col antialiased">{children}</body>
     </html>
   );
